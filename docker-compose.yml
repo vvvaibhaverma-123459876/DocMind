@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    command: uvicorn docmind.backend.main:app --host 0.0.0.0 --port 8011
+    ports: ["8011:8011"]
+    env_file: .env.example
+    volumes: ["./data:/app/data"]
+  ui:
+    build: .
+    command: streamlit run docmind/frontend/app.py --server.port 8511 --server.address 0.0.0.0
+    ports: ["8511:8511"]
+    environment:
+      API_BASE_URL: http://api:8011
+    depends_on: [api]
+
